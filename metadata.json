@@ -1,0 +1,6 @@
+{
+  "name": "ScarFall Hub",
+  "description": "Mobile-first ScarFall 2.0 tournament hub with match registration, live room vault, auto-ranked leaderboards, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

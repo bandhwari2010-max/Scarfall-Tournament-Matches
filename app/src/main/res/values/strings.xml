@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">ScarFall Hub</string>
+    <string name="app_subtitle">SCARFALL 2.0 TOURNAMENT HUB</string>
+    <string name="nav_matches">Matches</string>
+    <string name="nav_results">Results</string>
+    <string name="nav_admin">Admin</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="tab_upcoming">Upcoming</string>
+    <string name="tab_live">Live</string>
+    <string name="tab_completed">Completed</string>
+    <string name="rules_title">RULES &amp; ANTI-CHEAT</string>
+    <string name="rules_body">• Mobile devices only — strictly NO emulators or triggers.\n• Top 3 teams must submit full match screen recording.\n• Join custom room 10 mins prior; late entries forfeit slot.\n• Teaming, hacking, or stream sniping results in permanent ban.</string>
+    <string name="room_locked_title">ROOM ID &amp; PASSWORD VAULT</string>
+    <string name="room_locked_message">Unlocks 15 min before match for registered players</string>
+    <string name="watch_live">Watch Live Stream on YouTube</string>
+    <string name="agree_rules">I agree to the tournament rules &amp; anti-cheat policy</string>
+    <string name="admin_pin_title">ORGANIZER ACCESS</string>
+    <string name="admin_pin_subtitle">Enter 4-digit Admin PIN (Default: 1234)</string>
+    <string name="copy_announcement">Copy WhatsApp / Discord Announcement</string>
+</resources>

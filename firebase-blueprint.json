@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized tournament organizer granted administrative permissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the admin" },
+        "email": { "type": "string", "description": "Admin email address" },
+        "grantedBy": { "type": "string", "description": "UID of the granting admin" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "TournamentMatch": {
+      "title": "TournamentMatch",
+      "description": "ScarFall 2.0 tournament lobby metadata and status.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Tournament title" },
+        "modeMap": { "type": "string", "description": "Mode, map, and lobby size badge" },
+        "mapKey": { "type": "string", "enum": ["andaman", "mumbai", "snowpark"], "description": "Map artwork key" },
+        "format": { "type": "string", "enum": ["Solo", "Duo", "Squad"], "description": "Team format" },
+        "status": { "type": "string", "enum": ["upcoming", "live", "completed"], "description": "Lifecycle status" },
+        "scheduledAtMillis": { "type": "integer", "description": "Scheduled start time in epoch millis" },
+        "maxSlots": { "type": "integer", "description": "Maximum allowed teams/players" },
+        "confirmedCount": { "type": "integer", "description": "Number of admin-approved entries" },
+        "prizeBadge": { "type": "string", "description": "Prize pool and entry summary" },
+        "youtubeUrl": { "type": "string", "description": "Optional livestream URL" },
+        "killPointValue": { "type": "integer", "description": "Points awarded per kill" },
+        "roomLive": { "type": "boolean", "description": "Whether room credentials are unlocked for confirmed registrants" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "title",
+        "modeMap",
+        "mapKey",
+        "format",
+        "status",
+        "scheduledAtMillis",
+        "maxSlots",
+        "confirmedCount",
+        "prizeBadge",
+        "youtubeUrl",
+        "killPointValue",
+        "roomLive",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomCredentials": {
+      "title": "RoomCredentials",
+      "description": "Protected custom room ID and password unlocked only when roomLive is true and entrant is confirmed.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "description": "Custom room ID" },
+        "roomPassword": { "type": "string", "description": "Custom room password" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["roomId", "roomPassword", "updatedAt"]
+    },
+    "TeamRegistration": {
+      "title": "TeamRegistration",
+      "description": "Player or team registration entry under a match.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated registrant UID" },
+        "captainIgn": { "type": "string", "description": "Captain in-game name" },
+        "scarfallUid": { "type": "string", "description": "Captain ScarFall UID" },
+        "teamName": { "type": "string", "description": "Team name for Duo/Squad" },
+        "teammates": { "type": "array", "description": "Teammate IGNs (up to 3)" },
+        "agreedToRules": { "type": "boolean", "description": "Rules & anti-cheat agreement" },
+        "status": { "type": "string", "enum": ["pending", "confirmed"], "description": "Slot approval status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId",
+        "captainIgn",
+        "scarfallUid",
+        "teamName",
+        "teammates",
+        "agreedToRules",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Published match score row for a confirmed team or player.",
+      "type": "object",
+      "properties": {
+        "registrationId": { "type": "string", "description": "Associated registration document ID" },
+        "teamName": { "type": "string", "description": "Team or solo player display name" },
+        "placementPoints": { "type": "integer", "description": "Placement points" },
+        "kills": { "type": "integer", "description": "Total eliminations" },
+        "killPoints": { "type": "integer", "description": "Kills multiplied by match killPointValue" },
+        "totalPoints": { "type": "integer", "description": "Sum of placementPoints and killPoints" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "registrationId",
+        "teamName",
+        "placementPoints",
+        "kills",
+        "killPoints",
+        "totalPoints",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized tournament organizer accounts"
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/TournamentMatch" },
+      "description": "Public tournament lobbies"
+    },
+    "/matches/{matchId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/RoomCredentials" },
+      "description": "Protected room credentials document (room)"
+    },
+    "/matches/{matchId}/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/TeamRegistration" },
+      "description": "Match registration entries keyed by user UID or admin sample ID"
+    },
+    "/matches/{matchId}/results/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Auto-calculated match leaderboard entries"
+    }
+  }
+}
